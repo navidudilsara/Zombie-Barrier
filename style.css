@@ -1,0 +1,10 @@
+#background {
+    background-image: url("background.jpg");
+    background-size: cover;
+    position: absolute;
+}
+
+#character {
+    height: 180px;
+    margin-top: 410px;
+}
