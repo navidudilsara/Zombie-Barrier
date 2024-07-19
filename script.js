@@ -22,6 +22,14 @@ document.addEventListener("keydown", function(event) {
             jump();
         }
     }
+
+    if(event.key=="Enter" && jumpWorker == 0 && runWorker == 0) {
+        clearInterval(runWorker);
+        runWorker = 0;
+        clearInterval(idleWorker);
+        idleWorker = 0;
+        fight();
+    }
 });
 
 document.addEventListener("keyup", function(event) {
@@ -36,6 +44,7 @@ document.addEventListener("keyup", function(event) {
             idle();
         }
     }
+
 });
 
 
@@ -76,12 +85,12 @@ function run() {
     if (runWorker) return;
     
     runWorker = setInterval(() => {
-        document.getElementById("character").src = "cha/Run (" + runCount + ").png";
         runCount += 1;
-
         if (runCount == 11) {
             runCount = 1;
         }
+        document.getElementById("character").src = "cha/Run (" + runCount + ").png";
+
     },80);
 }
 
@@ -130,6 +139,28 @@ function jump() {
 
 
 
+//-----------------------------------------------------------------------------------------
+//Fight
+var fightCount = 1;
+var fightWorker = 0;
+
+function fight() {
+    if(fightWorker) return;
+    fightWorker = setInterval(()=> {
+        document.getElementById("character").src = "cha/Attack (" + fightCount + ").png";
+        fightCount += 1;
+        if(fightCount == 11) {
+            fightCount = 1;
+            clearInterval(fightWorker);
+            fightWorker = 0;
+            idle();
+        }
+    },80)
+}
+
+
+
+
 
 //--------------------------------------------------------------------------------
 //Move Background
@@ -154,7 +185,7 @@ function moveBackground() {
 var idleCount = 1;
 var idleWorker = 0;
 
-if (runWorker == 0) {
+if (runWorker == 0 && idleWorker == 0) {
     idle();
 }
 
