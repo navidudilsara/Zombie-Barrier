@@ -1,32 +1,43 @@
 // Control
+var wHeld = false;
+
 document.addEventListener("keydown", function(event) {
+
     if(event.key=="w") {
+        wHeld = true;
         clearInterval(idleWorker);
         idleWorker = 0;
-        run();
         moveBackground();
+        if(jumpWorker==0) {
+            run();
+        }
     }
-});
 
-document.addEventListener("keyup", function(event) {
-    if(event.key=="w"){
-        clearInterval(runWorker);
-        runWorker = 0;
-        clearInterval(backgroundWorker);
-        backgroundWorker = 0;
-        idle();
-    }
-});
-
-document.addEventListener("keyup", function(event){
     if(event.key==" ") {
         clearInterval(runWorker);
         runWorker = 0;
         clearInterval(idleWorker);
         idleWorker = 0;
-        jump();
+        if(jumpWorker==0){
+            jump();
+        }
     }
-})
+});
+
+document.addEventListener("keyup", function(event) {
+
+    if(event.key=="w"){
+        wHeld = false;
+        clearInterval(runWorker);
+        runWorker = 0;
+        clearInterval(backgroundWorker);
+        backgroundWorker = 0;
+        if(jumpWorker==0){
+            idle();
+        }
+    }
+});
+
 
 
 
@@ -35,13 +46,17 @@ document.addEventListener("keyup", function(event){
 //-----------------------------------------------------------------------
 // Idle
 function idle() {
-    idleWorker = setInterval(() => {
-        document.getElementById("character").src = "cha/Idle (" + idleCount + ").png";
-        idleCount += 1;
-        if (idleCount == 11) {
-            idleCount = 1;
-        }
-    }, 100);
+
+    if(idleWorker) return;
+    if(jumpWorker==0 && runWorker==0) {
+        idleWorker = setInterval(() => {
+            document.getElementById("character").src = "cha/Idle (" + idleCount + ").png";
+            idleCount += 1;
+            if (idleCount == 11) {
+                idleCount = 1;
+            }
+        }, 100);
+    }
 }
 
 
@@ -54,6 +69,7 @@ var runCount = 1;
 var runWorker = 0;
 
 function run() {
+
     clearInterval(idleWorker);
     idleWorker = 0;
     
@@ -87,10 +103,13 @@ function jump() {
             jumpCount = 1;
             clearInterval(jumpWorker);
             jumpWorker = 0;
-            if(idleWorker==0) {
-                if(runWorker==0) {
-                    idle();
-                }
+
+            if(runWorker==0 && idleWorker==0) {
+                idle();
+            }
+
+            if(wHeld) {
+                run();
             }
         }
 
