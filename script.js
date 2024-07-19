@@ -18,6 +18,16 @@ document.addEventListener("keyup", function(event) {
     }
 });
 
+document.addEventListener("keyup", function(event){
+    if(event.key==" ") {
+        clearInterval(runWorker);
+        runWorker = 0;
+        clearInterval(idleWorker);
+        idleWorker = 0;
+        jump();
+    }
+})
+
 
 
 
@@ -40,7 +50,6 @@ function idle() {
 
 //-----------------------------------------------------------------------------------
 // Run
-
 var runCount = 1;
 var runWorker = 0;
 
@@ -59,6 +68,47 @@ function run() {
         }
     },80);
 }
+
+
+
+//------------------------------------------------------------------------------
+//Jump
+var jumpWorker = 0;
+var jumpCount = 1;
+var marginTop = 410;
+
+
+function jump() {
+
+    jumpWorker = setInterval(()=> {
+        jumpCount += 1;
+
+        if(jumpCount == 11) {
+            jumpCount = 1;
+            clearInterval(jumpWorker);
+            jumpWorker = 0;
+            if(idleWorker==0) {
+                if(runWorker==0) {
+                    idle();
+                }
+            }
+        }
+
+        if(jumpCount<=5) {
+            marginTop -= 20;
+            document.getElementById("character").style.marginTop = marginTop + "px";
+        }
+
+        if(jumpCount>5 && jumpCount<=10) {
+            marginTop += 20;
+            document.getElementById("character").style.marginTop = marginTop + "px";
+        }
+
+        document.getElementById("character").src = "cha/jump" + jumpCount + ".png";
+    },80)
+}
+
+
 
 
 
@@ -82,7 +132,6 @@ function moveBackground() {
 
 //--------------------------------------------------------------------------------
 // Play Idle
-
 var idleCount = 1;
 var idleWorker = 0;
 
