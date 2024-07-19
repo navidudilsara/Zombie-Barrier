@@ -9,4 +9,18 @@
     height: 180px;
     margin-top: 410px;
     margin-left: 50px;
+    position: absolute;
 }
+
+.male{
+    height: 180px;
+    margin-top: 410px;
+    position: absolute;
+}
+
+.female{
+    height: 200px;
+    margin-top: 390px;
+    position: absolute;
+}
+
