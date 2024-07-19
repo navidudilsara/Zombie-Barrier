@@ -1,7 +1,8 @@
 #background {
     background-image: url("background.jpg");
-    background-size: cover;
+    background-size: 100%;
     position: absolute;
+    overflow: hidden;
 }
 
 #character {
